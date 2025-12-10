@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fullscreen Design Gallery</title>
+<style>
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: #111;
+    overflow-x: hidden;
+    color: #fff;
+}
+
+.section {
+    height: 100vh;
+    width: 100vw;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    transform: scale(0.95);
+    transition: opacity 1s ease, transform 1s ease;
+}
+
+.section.visible {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+</style>
+</head>
+<body>
+
+<div id="gallery"></div>
+
+<script>
+const gallery = document.getElementById('gallery');
+
+// 14 image links
+const imageLinks = [
+"https://i.postimg.cc/136vyZQw/design1-jpg.png",
+"https://i.postimg.cc/Sx8gmphr/design2-jpg.png",
+"https://i.postimg.cc/Dwsx7KTc/design3-jpg.png",
+"https://i.postimg.cc/136vyZQr/design4-jpg.png",
+"https://i.postimg.cc/jqFcNjqx/design5-jpg.png",
+"https://i.postimg.cc/bYBgbvYd/design6-jpg.png",
+"https://i.postimg.cc/J72xJh7s/design7-jpg.png",
+"https://i.postimg.cc/8c9bVZXx/design8-jpg.png",
+"https://i.postimg.cc/Xqmg0sDM/design9-jpg.png",
+"https://i.postimg.cc/Xqmg0s1T/design10-jpg.png",
+"https://i.postimg.cc/1X2KZv7k/design11-jpg.png",
+"https://i.postimg.cc/3rc1pwrx/design12-jpg.png",
+"https://i.postimg.cc/ryPjWpyF/design13-jpg.png",
+"https://i.postimg.cc/fWrCXbWw/design14-jpg.png",
+"https://i.postimg.cc/0jZrTLLk/553972123-837539452005729-1583826908656742470-n.png",
+"https://i.postimg.cc/zDkLHgV1/566511023-800554689348823-6956796876388820405-n.jpg",
+"https://i.postimg.cc/dtth2Vys/566538882-838402825206960-2275754101114199596-n.png",
+"https://i.postimg.cc/SNTJDb6M/574940095-1310846663686706-7088302720836204072-n.png",
+"https://i.postimg.cc/8PP7Rz6S/angelic.png",
+"https://i.postimg.cc/L6CnNFtg/best-mommy.png",
+"https://i.postimg.cc/xTxctVvt/Untitled-iminlove.png",
+];
+
+// Add each image as a fullscreen section
+imageLinks.forEach(link => {
+    const img = document.createElement('img');
+    img.className = 'photo';
+    img.src = link;
+
+    const section = document.createElement('div');
+    section.className = 'section';
+    section.appendChild(img);
+    gallery.appendChild(section);
+});
+
+// Fade-in effect on scroll
+function checkVisible() {
+    const sections = document.querySelectorAll('.section');
+    sections.forEach(section => {
+        const rect = section.getBoundingClientRect();
+        if(rect.top < window.innerHeight - 50) {
+            section.classList.add('visible');
+        }
+    });
+}
+window.addEventListener('scroll', checkVisible);
+</script>
+
+</body>
+</html>
